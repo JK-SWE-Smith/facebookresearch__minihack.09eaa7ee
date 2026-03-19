@@ -22,7 +22,7 @@ class MiniHackRoom(MiniHackNavigation):
         )
 
         lvl_gen = LevelGenerator(w=size, h=size, lit=lit)
-        if random:
+        if not random:
             lvl_gen.add_goal_pos()
         else:
             lvl_gen.add_goal_pos((size - 1, size - 1))
