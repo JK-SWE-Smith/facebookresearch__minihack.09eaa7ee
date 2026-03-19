@@ -604,8 +604,6 @@ class MiniHack(NetHackStaircase):
         """Returns the description of the screen on (x,y) coordinates."""
         if observation is None:
             observation = self.last_observation
-
-        des_arr = observation[self._scr_descr_index][y, x]
         symb_len = np.where(des_arr == 0)[0][0]
 
         return des_arr[:symb_len].tobytes().decode("utf-8")
