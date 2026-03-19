@@ -424,11 +424,6 @@ class RewardManager(AbstractRewardManager):
                 Whether this event is sufficient for termination. Defaults to
                 False.
         """
-        msgs = [
-            f"This {name} is delicious",
-            "Blecch!  Rotten food!",
-            "last bite of your meal",
-        ]
         if name == "apple":
             msgs.append("Delicious!  Must be a Macintosh!")
             msgs.append("Core dumped.")
