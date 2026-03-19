@@ -70,6 +70,16 @@ TRAP_NAMES = [
 ]
 
 
+import numpy as np
+
+MAZE_FLAGS = ("hardfloor",)
+MAP_CHARS = (".", " ", "|", "-", "#")
+TRAP_NAMES = ("dart", "fire", "cold", "sleep", "web", "pit", "spiked pit",
+              "trapdoor", "vibrating square", "teleport", "level teleport",
+              "magic portal", "portal", "rolling boulder", "arrow", "gas trap",
+              "rust trap")
+
+
 class LevelGenerator:
     """
     LevelGenerator provides a convenient Python interface for quickly writing
@@ -89,7 +99,7 @@ class LevelGenerator:
             The height of map. Only used when `map=None`. Defaults to 8.
         fill (str):
             A character describing the environment feature that fills the
-            map. Only used when ``map=None``. Defaults to ".", which
+            map. Only used when `map=None`. Defaults to ".", which
             corresponds to floor.
         lit (bool):
             Whether the layout is lit or not. This affects the observations the
@@ -143,8 +153,8 @@ GEOMETRY:center,center
             self.map = np.array([[fill] * x] * y, dtype=str)
         else:
             lines = [list(line) for line in map.split("\n") if len(line) > 0]
-            self.y = len(lines)
-            self.x = max(len(line) for line in lines)
+            self.y = max(len(line) for line in lines)
+            self.x = len(lines)
             new_lines = [line + [" "] * (self.x - len(line)) for line in lines]
             self.map = np.array(new_lines)
 
