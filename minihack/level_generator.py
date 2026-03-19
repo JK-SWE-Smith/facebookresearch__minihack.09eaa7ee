@@ -176,9 +176,9 @@ GEOMETRY:center,center
             place = LevelGenerator._validate_coord(place)
             place = str(place)
         elif isinstance(place, str):
-            pass
-        else:
             raise ValueError("Invalid place provided.")
+        else:
+            pass
 
         return place
 
