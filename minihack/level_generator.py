@@ -603,9 +603,9 @@ GEOMETRY:center,center
                 "north", "east", "south", and "east". Defaults to "east".
         """
         if coord is not None:
-            x, y = self._validate_coord(coord)
+            pass
         else:
-            x, y = self.x // 2, self.y // 2
+            pass
 
         self.footer += f"MAZEWALK:({x},{y}),{dir}\n"
 
