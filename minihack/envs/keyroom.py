@@ -12,16 +12,16 @@ APPLY_ACTIONS = tuple(list(MOVE_ACTIONS) + [Command.PICKUP, Command.APPLY])
 
 class KeyRoomGenerator:
     def __init__(self, room_size, subroom_size, lit):
-        des_path = os.path.join(PATH_DAT_DIR, "key_and_door_tmp.des")
-        with open(des_path) as f:
-            df = f.read()
-
-        df = df.replace("RS", str(room_size))
-        df = df.replace("SS", str(subroom_size))
-        if not lit:
-            df = df.replace("lit", str("unlit"))
-
-        self.des_file = df
+        """TODO: Implement this function"""
+        self.room_size = room_size
+        self.subroom_size = subroom_size
+        self.lit = lit
+    
+        # Generate the DES file content
+        des_content = self._generate_des()
+    
+        # Write the DES file
+        self.des_file = self._write_des_file(des_content)
 
     def get_des(self):
         return self.des_file
