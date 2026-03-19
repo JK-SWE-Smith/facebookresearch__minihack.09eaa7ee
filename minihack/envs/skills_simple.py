@@ -415,7 +415,16 @@ class MiniHackClosedDoor(MiniHackSkill):
     """Environment for "open" task."""
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, des_file="closed_door.des", **kwargs)
+        lvl_gen = LevelGenerator(w=5, h=5, lit=True)
+        lvl_gen.add_door()
+        des_file = lvl_gen.get_des()
+
+        reward_manager = RewardManager()
+        reward_manager.add_door_event()
+
+        super().__init__(
+            *args, des_file=des_file, reward_manager=reward_manager, **kwargs
+        )
 
 
 class MiniHackLockedDoor(MiniHackSkill):
