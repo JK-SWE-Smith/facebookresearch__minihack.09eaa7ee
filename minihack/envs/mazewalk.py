@@ -10,25 +10,8 @@ class MiniHackMazeWalk(MiniHackNavigation):
     """Environment for "mazewalk" task."""
 
     def __init__(self, *args, w, h, premapped, **kwargs):
-        kwargs["max_episode_steps"] = kwargs.pop("max_episode_steps", 1000)
-        if premapped:
-            flags = ("hardfloor", "premapped")
-        else:
-            flags = ("hardfloor",)
-
-        if (w, h) != DUNGEON_SHAPE:
-            # Fill the level with concrete walls " " surrounded by regular walls
-            w, h = w + 2, h + 2
-            lvl_gen = LevelGenerator(w=w, h=h, flags=flags)
-            lvl_gen.fill_terrain("rect", "-", 0, 0, w - 1, h - 1)
-            lvl_gen.fill_terrain("fillrect", " ", 1, 1, w - 2, h - 2)
-        else:
-            lvl_gen = LevelGenerator(w=w, h=h, fill=" ", flags=flags)
-
-        lvl_gen.add_mazewalk()
-        lvl_gen.add_stair_down()
-
-        super().__init__(*args, des_file=lvl_gen.get_des(), **kwargs)
+        """TODO: Implement this function"""
+        super().__init__(*args, w=w, h=h, premapped=premapped, **kwargs)
 
 
 class MiniHackMazeWalk9x9(MiniHackMazeWalk):
