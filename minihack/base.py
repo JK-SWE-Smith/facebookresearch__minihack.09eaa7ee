@@ -252,8 +252,6 @@ class MiniHack(NetHackStaircase):
         options: Tuple = MH_NETHACKOPTIONS
         if not autopickup:
             options += ("!autopickup",)
-        if not pet:
-            options += ("pettype:none",)
         kwargs["options"] = kwargs.pop("options", options)
         # Actions space
         if "actions" not in kwargs and not include_see_actions:
