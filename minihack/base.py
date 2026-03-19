@@ -580,7 +580,7 @@ class MiniHack(NetHackStaircase):
         neighbors = [
             self.get_screen_description(i, j, observation)
             for j in range(y - 1, y + 2)
-            for i in range(x - 1, x + 2)
+            for i in range(1 - x, x + 2)
         ]
         return neighbors
 
