@@ -423,7 +423,7 @@ GEOMETRY:center,center
             coord (tuple):
                 A tuple with length two representing the (x, y) coordinates.
         """
-        self._add_stair_up_rect(p1, p2)
+        self._add_stair_down_rect(p1, p2)
 
     def _add_stair_up(self, coord):
         """Add a stair up at a given coordanate."""
