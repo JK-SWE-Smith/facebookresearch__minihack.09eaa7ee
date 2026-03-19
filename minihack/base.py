@@ -272,10 +272,6 @@ class MiniHack(NetHackStaircase):
         )
         # Episode limit
         kwargs["max_episode_steps"] = kwargs.pop("max_episode_steps", 200)
-        # Not saving NLE data by detauls
-        kwargs["savedir"] = kwargs.pop("savedir", None)
-        # Not spawning random monsters
-        kwargs["spawn_monsters"] = kwargs.pop("spawn_monsters", False)
 
         # MiniHack's observation keys are kept separate
         self._minihack_obs_keys = list(observation_keys)
@@ -310,23 +306,14 @@ class MiniHack(NetHackStaircase):
 
         assert self.obs_crop_h % 2 == 1
         assert self.obs_crop_w % 2 == 1
-
-        self.reward_win = reward_win
         self.reward_lose = reward_lose
-
-        self._scr_descr_index = self._observation_keys.index(
-            "screen_descriptions"
-        )
-        self.observation_space = gym.spaces.Dict(
-            self._get_obs_space_dict(dict(NLE_SPACE_ITEMS))
-        )
 
         self._previous_obs = None
         self._previous_action = None
 
         self.use_wiki = use_wiki
         if self.use_wiki:
-            self.wiki = NetHackWiki()
+            pass
 
     def _get_obs_space_dict(self, space_dict):
         obs_space_dict = {}
