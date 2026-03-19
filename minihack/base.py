@@ -504,21 +504,9 @@ class MiniHack(NetHackStaircase):
         return obs[y - dh : y + dh + 1, x - dw : x + dw + 1]
 
     def key_in_inventory(self, name):
-        """Returns key of the given object in the inventory.
-
-        Args:
-            name (str): Name of the object.
-        Returns:
-            str: the key of the first item in the inventory that includes the
-            argument name as a substring. Returns None if not found.
-        """
-        assert "inv_strs" in self._observation_keys
-        assert "inv_letters" in self._observation_keys
-
-        inv_strs_index = self._observation_keys.index("inv_strs")
         inv_letters_index = self._observation_keys.index("inv_letters")
 
-        inv_strs = self.last_observation[inv_strs_index]
+        inv_strs_index = self._observation_keys.index("inv_strs")
         inv_letters = self.last_observation[inv_letters_index]
 
         for letter, line in zip(inv_letters, inv_strs):
@@ -528,6 +516,18 @@ class MiniHack(NetHackStaircase):
                 return letter.tobytes().decode("utf-8")
 
         return None
+        assert "inv_letters" in self._observation_keys
+        assert "inv_strs" in self._observation_keys
+        """Returns key of the given object in the inventory.
+
+        Args:
+            name (str): Name of the object.
+        Returns:
+            str: the key of the first item in the inventory that includes the
+            argument name as a substring. Returns None if not found.
+        """
+
+        inv_strs = self.last_observation[inv_strs_index]
 
     def _index_to_dir_action(self, index):
         """Returns the ASCII code for direction corresponding to given
