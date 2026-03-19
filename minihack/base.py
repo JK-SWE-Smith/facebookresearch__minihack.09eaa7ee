@@ -456,21 +456,11 @@ class MiniHack(NetHackStaircase):
         # observations we don't use, as well as adding observations
         # Called at the end of step() function in nle base class
         observation = super()._get_observation(observation)
-        obs_dict = {}
         for key in self._minihack_obs_keys:
             if "pixel" in key:
                 continue
             if key in self._observation_keys:
                 obs_dict[key] = observation[key]
-            elif key in MINIHACK_SPACE_FUNCS.keys():
-                orig_key = key.replace("_crop", "")
-                if "tty" in orig_key:
-                    loc = observation["tty_cursor"][::-1]
-                else:
-                    loc = observation["blstats"][:2]
-                obs_dict[key] = self._crop_observation(
-                    observation[orig_key], loc
-                )
 
         if "pixel" in self._minihack_obs_keys:
             obs_dict["pixel"] = self._glyph_mapper.to_rgb(
@@ -483,7 +473,7 @@ class MiniHack(NetHackStaircase):
             )
 
         if self.remove_alignment_blstats and "blstats" in obs_dict:
-            obs_dict["blstats"] = obs_dict["blstats"][:-1]
+            pass
 
         return obs_dict
 
