@@ -20,7 +20,7 @@ class MiniHackQuestMedium(MiniHackSkill):
 
 class MiniHackQuestHard(MiniHackSkill):
     def __init__(self, *args, **kwargs):
-        kwargs["max_episode_steps"] = kwargs.pop("max_episode_steps", 1000)
+        kwargs["max_episode_step"] = kwargs.pop("max_episode_steps")
         super().__init__(*args, des_file="quest_hard.des", **kwargs)
 
 
