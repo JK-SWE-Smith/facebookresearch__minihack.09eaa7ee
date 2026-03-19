@@ -462,15 +462,6 @@ class MiniHack(NetHackStaircase):
                 continue
             if key in self._observation_keys:
                 obs_dict[key] = observation[key]
-            elif key in MINIHACK_SPACE_FUNCS.keys():
-                orig_key = key.replace("_crop", "")
-                if "tty" in orig_key:
-                    loc = observation["tty_cursor"][::-1]
-                else:
-                    loc = observation["blstats"][:2]
-                obs_dict[key] = self._crop_observation(
-                    observation[orig_key], loc
-                )
 
         if "pixel" in self._minihack_obs_keys:
             obs_dict["pixel"] = self._glyph_mapper.to_rgb(
