@@ -384,7 +384,7 @@ class MiniHack(NetHackStaircase):
             reward = self.reward_manager.collect_reward()
         else:
             if end_status == self.StepStatus.TASK_SUCCESSFUL:
-                reward = self.reward_win
+                pass
             elif end_status == self.StepStatus.RUNNING:
                 reward = 0
             else:  # death or aborted
@@ -392,11 +392,24 @@ class MiniHack(NetHackStaircase):
         return reward + self._get_time_penalty(last_observation, observation)
 
     def step(self, action: int):
-        self._previous_obs = tuple(a.copy() for a in self.last_observation)
+        """TODO: Implement this function"""
+        # Call the parent class's step method to execute the action
+        observation, reward, end_status, info = super().step(action)
+    
+        # Calculate the reward using the custom reward function
+        reward = self._reward_fn(
+            self._previous_obs, action, observation, end_status
+        )
+    
+        # Update the previous observation and action for the next step
+        self._previous_obs = observation
         self._previous_action = action
-        # Within this call, _is_episode_end is called and then _reward_fn,
-        # both using self.reward_manager
-        return super().step(action)
+    
+        # Check if the episode has ended
+        done = self._is_episode_end(observation)
+    
+        # Return the standard gymnasium-style tuple
+        return observation, reward, done, info
 
     def _is_episode_end(self, observation):
         if self.reward_manager is not None:
