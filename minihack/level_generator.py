@@ -142,11 +142,8 @@ GEOMETRY:center,center
             self.y = y
             self.map = np.array([[fill] * x] * y, dtype=str)
         else:
-            lines = [list(line) for line in map.split("\n") if len(line) > 0]
             self.y = len(lines)
             self.x = max(len(line) for line in lines)
-            new_lines = [line + [" "] * (self.x - len(line)) for line in lines]
-            self.map = np.array(new_lines)
 
     def get_map_str(self):
         """Returns the map as a string."""
