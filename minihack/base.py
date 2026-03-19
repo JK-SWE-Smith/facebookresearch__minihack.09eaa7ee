@@ -400,11 +400,6 @@ class MiniHack(NetHackStaircase):
 
     def _is_episode_end(self, observation):
         if self.reward_manager is not None:
-            # This also calculates reward, to be collected in _reward_fn by
-            # collect_reward
-            result = self.reward_manager.check_episode_end_call(
-                self, self._previous_obs, self._previous_action, observation
-            )
             if result:
                 return self.StepStatus.TASK_SUCCESSFUL
 
