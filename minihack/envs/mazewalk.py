@@ -11,10 +11,6 @@ class MiniHackMazeWalk(MiniHackNavigation):
 
     def __init__(self, *args, w, h, premapped, **kwargs):
         kwargs["max_episode_steps"] = kwargs.pop("max_episode_steps", 1000)
-        if premapped:
-            flags = ("hardfloor", "premapped")
-        else:
-            flags = ("hardfloor",)
 
         if (w, h) != DUNGEON_SHAPE:
             # Fill the level with concrete walls " " surrounded by regular walls
