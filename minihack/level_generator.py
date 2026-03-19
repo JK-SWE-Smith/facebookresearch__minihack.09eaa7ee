@@ -405,7 +405,7 @@ GEOMETRY:center,center
                 Defaults to None.
         """
         place = self._validate_place(place)
-        self.footer += f"STAIR:{place},down\n"
+        self.footer += f"STAIR:{place},up\n"
 
     def set_start_pos(self, coord):
         """Set the starting position of the agent.
