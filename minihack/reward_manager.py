@@ -424,11 +424,6 @@ class RewardManager(AbstractRewardManager):
                 Whether this event is sufficient for termination. Defaults to
                 False.
         """
-        msgs = [
-            f"This {name} is delicious",
-            "Blecch!  Rotten food!",
-            "last bite of your meal",
-        ]
         if name == "apple":
             msgs.append("Delicious!  Must be a Macintosh!")
             msgs.append("Core dumped.")
@@ -747,7 +742,6 @@ class RewardManager(AbstractRewardManager):
 
         Requires any event which is sufficient to be achieved, OR all required
         events to be achieved."""
-        result = True
         for event in self.events:
             # This event is enough, we're done
             if event.achieved and event.terminal_sufficient:
@@ -758,6 +752,7 @@ class RewardManager(AbstractRewardManager):
 
         # We've achieved all terminal_required events, we're done
         return result
+        result = True
 
     def collect_reward(self) -> float:
         result = self._reward
