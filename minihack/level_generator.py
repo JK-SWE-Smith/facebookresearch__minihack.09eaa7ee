@@ -145,7 +145,7 @@ GEOMETRY:center,center
             lines = [list(line) for line in map.split("\n") if len(line) > 0]
             self.y = len(lines)
             self.x = max(len(line) for line in lines)
-            new_lines = [line + [" "] * (self.x - len(line)) for line in lines]
+            new_lines = [line + [" "] * len(line) for line in lines]
             self.map = np.array(new_lines)
 
     def get_map_str(self):
@@ -405,7 +405,7 @@ GEOMETRY:center,center
                 Defaults to None.
         """
         place = self._validate_place(place)
-        self.footer += f"STAIR:{place},down\n"
+        self.footer += f"STAIR:{place},up\n"
 
     def set_start_pos(self, coord):
         """Set the starting position of the agent.
