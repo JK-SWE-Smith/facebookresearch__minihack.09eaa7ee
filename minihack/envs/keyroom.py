@@ -65,9 +65,9 @@ class MiniHackKeyDoor(MiniHackNavigation):
                             is None
                         ):
                             break
+        return obs, reward, done, truncated, info
 
         obs, reward, done, truncated, info = super().step(action)
-        return obs, reward, done, truncated, info
 
 
 class MiniHackKeyRoom(MiniHackKeyDoor):
