@@ -367,14 +367,6 @@ class MiniHack(NetHackStaircase):
 
         return obs_space_dict
 
-    def reset(self, *args, sample_seed=True, **kwargs):
-        if self.reward_manager is not None:
-            self.reward_manager.reset()
-        if sample_seed and self._level_seeds is not None:
-            seed = random.choice(self._level_seeds)
-            self.seed(seed, seed, reseed=False)
-        return super().reset(*args, **kwargs)
-
     def _reward_fn(self, last_observation, action, observation, end_status):
         """Use reward_manager to collect reward calculated in _is_episode_end,
         or revert to standard sparse reward.
@@ -583,32 +575,6 @@ class MiniHack(NetHackStaircase):
             for i in range(x - 1, x + 2)
         ]
         return neighbors
-
-    def get_neighbor_wiki_pages(self, observation=None):
-        """Returns the page contents of the neighboring objects from NetHack
-        wiki.
-        """
-        if not self.use_wiki:
-            raise NotImplementedError(
-                "use_wiki is set to false - initialise your environment with"
-                "use_wiki=True to use the wiki"
-            )
-        neighbors_descriptions = self.get_neighbor_descriptions(observation)
-        neighbor_pages = [
-            self.wiki.get_page_text(description)
-            for description in neighbors_descriptions
-        ]
-        return neighbor_pages
-
-    def get_screen_description(self, x, y, observation=None):
-        """Returns the description of the screen on (x,y) coordinates."""
-        if observation is None:
-            observation = self.last_observation
-
-        des_arr = observation[self._scr_descr_index][y, x]
-        symb_len = np.where(des_arr == 0)[0][0]
-
-        return des_arr[:symb_len].tobytes().decode("utf-8")
 
     def get_screen_wiki_page(self, x, y, observation=None):
         """Returns the wiki page matching the object on (x,y) coordinates."""
