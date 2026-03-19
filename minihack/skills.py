@@ -23,32 +23,13 @@ class MiniHackSkill(MiniHack):
       the agent observations.
     """
 
-    def __init__(
-        self,
-        *args,
-        des_file,
-        **kwargs,
-    ):
-        # Autopickup off by defautlt
-        kwargs["autopickup"] = kwargs.pop("autopickup", False)
-        # Allowing one-letter menu questions
-        kwargs["allow_all_yn_questions"] = kwargs.pop(
-            "allow_all_yn_questions", True
-        )
-        # Perform know steps
-        kwargs["allow_all_modes"] = kwargs.pop("allow_all_modes", False)
-        # Play with Caveman character by default
-        kwargs["character"] = kwargs.pop("character", "cav-hum-new-mal")
-        # Default episode limit
-        kwargs["max_episode_steps"] = kwargs.pop("max_episode_steps", 250)
-
-        default_keys = MH_DEFAULT_OBS_KEYS + [
-            "inv_strs",
-            "inv_letters",
-        ]
-        kwargs["observation_keys"] = kwargs.pop(
-            "observation_keys", default_keys
-        )
+    def __init__(self, *args, des_file, **kwargs):
+        """TODO: Implement this function"""
+        # Set default values based on the docstring
+        kwargs.setdefault('max_episode_steps', 250)
+        kwargs.setdefault('character', 'caveman')
+        kwargs.setdefault('auto_pick', False)
+        
         super().__init__(*args, des_file=des_file, **kwargs)
 
 
