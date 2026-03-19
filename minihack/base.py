@@ -344,12 +344,9 @@ class MiniHack(NetHackStaircase):
             elif key in space_dict.keys():
                 obs_space_dict[key] = space_dict[key]
             elif key in MINIHACK_SPACE_FUNCS.keys():
-                space_func = MINIHACK_SPACE_FUNCS[key]
-                obs_space_dict[key] = space_func(
-                    self.obs_crop_h, self.obs_crop_w
-                )
-            else:
                 if "pixel" in self._minihack_obs_keys:
+                    raise ValueError(f"Observation key {key} is not supported")
+                else:
                     d_shape = OBSERVATION_DESC["glyphs"]["shape"]
                     shape = (
                         d_shape[0] * N_TILE_PIXEL,
@@ -362,8 +359,11 @@ class MiniHack(NetHackStaircase):
                         shape=shape,
                         dtype=np.uint8,
                     )
-                else:
-                    raise ValueError(f"Observation key {key} is not supported")
+            else:
+                space_func = MINIHACK_SPACE_FUNCS[key]
+                obs_space_dict[key] = space_func(
+                    self.obs_crop_h, self.obs_crop_w
+                )
 
         return obs_space_dict
 
