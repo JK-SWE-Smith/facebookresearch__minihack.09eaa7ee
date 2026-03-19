@@ -139,8 +139,6 @@ class LocActionEvent(Event):
     def check(self, env, previous_observation, action, observation) -> float:
         del previous_observation, observation
         if action == None:
-            self.status = False
-        else:
             if env.actions[action] == self.action and _standing_on_top(
                 env, self.loc
             ):
@@ -149,6 +147,8 @@ class LocActionEvent(Event):
                 return self._set_achieved()
             else:
                 self.status = False
+        else:
+            self.status = False
         return 0
 
     def reset(self):
@@ -238,11 +238,6 @@ class MessageEvent(Event):
 
     def check(self, env, previous_observation, action, observation) -> float:
         del previous_observation, action
-        curr_msg = (
-            observation[env._original_observation_keys.index("message")]
-            .tobytes()
-            .decode("utf-8")
-        )
         for msg in self.messages:
             if msg in curr_msg:
                 return self._set_achieved()
