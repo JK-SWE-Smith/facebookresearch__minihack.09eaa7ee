@@ -251,7 +251,7 @@ GEOMETRY:center,center
         place = f"rndcoord({area_name})"
         self.add_object(name, symbol, place, cursestate)
 
-    def add_monster(self, name="random", symbol=None, place=None, args=()):
+    def add_monster(self, name='random', symbol=None, place=None, args=()):
         """Add a monster to the map.
 
         Args:
@@ -274,32 +274,23 @@ GEOMETRY:center,center
                 https://nethackwiki.com/wiki/Des-file_format#MONSTER.
         """
         place = self._validate_place(place)
-        assert (
-            symbol == "random"
-            or symbol is None
-            or (isinstance(symbol, str) and len(symbol) == 1)
-        )
-        assert isinstance(
-            name, str
-        )  # TODO maybe check object exists in NetHac
-
+    
         if name != "random":
+            assert symbol is not None, "symbol must be provided when name is not random"
+            assert isinstance(symbol, str) and len(symbol) == 1
+            assert isinstance(name, str)
+        
             name = f'"{name}"'
-
-        if symbol is not None:
-            name = f"('{symbol}',{name})"
-
-        self.footer += f"MONSTER:{name},{place}"
-
-        if len(args) > 0:
-            assert any(
-                arg in ["hostile", "peaceful", "asleep", "awake"]
-                for arg in args
-            )
-            for arg in args:
-                self.footer += f",{arg}"
-
-        self.footer += "\n"
+            monster_str = f"MONSTER:'{symbol}',{name},{place}"
+        else:
+            monster_str = f"MONSTER:random,{place}"
+    
+        # Add any additional args
+        if args:
+            args_str = ",".join(str(arg) for arg in args)
+            monster_str += f",{args_str}"
+    
+        self.footer += monster_str + "\n"
 
     def add_terrain(self, coord, flag, in_footer=False):
         """Add terrain features to the map.
