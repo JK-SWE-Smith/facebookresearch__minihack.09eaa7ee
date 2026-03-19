@@ -65,9 +65,9 @@ class MiniHackKeyDoor(MiniHackNavigation):
                             is None
                         ):
                             break
+        return obs, reward, done, truncated, info
 
         obs, reward, done, truncated, info = super().step(action)
-        return obs, reward, done, truncated, info
 
 
 class MiniHackKeyRoom(MiniHackKeyDoor):
@@ -79,7 +79,7 @@ class MiniHackKeyRoom(MiniHackKeyDoor):
 
 class MiniHackKeyRoom5x5Fixed(MiniHackKeyDoor):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, des_file="key_and_door.des", **kwargs)
+        super().__init__(*args, **kwargs)
 
 
 class MiniHackKeyRoom5x5(MiniHackKeyRoom):
