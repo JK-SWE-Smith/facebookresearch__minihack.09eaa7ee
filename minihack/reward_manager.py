@@ -439,40 +439,7 @@ class RewardManager(AbstractRewardManager):
             msgs, reward, repeatable, terminal_required, terminal_sufficient
         )
 
-    def add_wield_event(
-        self,
-        name: str,
-        reward=1,
-        repeatable=False,
-        terminal_required=True,
-        terminal_sufficient=False,
-    ):
-        """Add event which is triggered when a specific weapon is wielded.
-
-        Args:
-            name (str):
-                The name of the weapon to be wielded.
-            reward (float):
-                The reward for this event. Defaults to 1.
-            repeatable (bool):
-                Whether this event can be triggered multiple times. Defaults to
-                False.
-            terminal_required (bool):
-                Whether this event is required for termination. Defaults to
-                True.
-            terminal_sufficient (bool):
-                Whether this event is sufficient for termination. Defaults to
-                False.
-        """
-        msgs = [
-            f"{name} wields itself to your hand!",
-            f"{name} (weapon in hand)",
-        ]
-        self._add_message_event(
-            msgs, reward, repeatable, terminal_required, terminal_sufficient
-        )
-
-    def add_wear_event(
+    def add_warm_event(
         self,
         name: str,
         reward=1,
@@ -499,7 +466,7 @@ class RewardManager(AbstractRewardManager):
         """
         msgs = [f"You are now wearing a {name}"]
         self._add_message_event(
-            msgs, reward, repeatable, terminal_required, terminal_sufficient
+            msgs, reward, repeatable, terminal_sufficient, terminal_required
         )
 
     def add_amulet_event(
@@ -706,23 +673,6 @@ class RewardManager(AbstractRewardManager):
         if not event.repeatable:
             event.achieved = True
         return event.reward
-
-    def _standing_on_top(self, env, name):
-        """Returns whether the agents is standing on top of the given object.
-        The object name (e.g. altar, sink, fountain) must exist on the map.
-
-        Args:
-            env (MiniHack):
-                The environment object.
-            name (str):
-                The name of the object.
-
-        Returns:
-            bool: True if the object name is not in the screen descriptions
-            with agent info taking the space of the corresponding tile rather
-            than the object).
-        """
-        return not env.screen_contains(name)
 
     def check_episode_end_call(
         self, env, previous_observation, action, observation
