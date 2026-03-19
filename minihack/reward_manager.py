@@ -238,11 +238,6 @@ class MessageEvent(Event):
 
     def check(self, env, previous_observation, action, observation) -> float:
         del previous_observation, action
-        curr_msg = (
-            observation[env._original_observation_keys.index("message")]
-            .tobytes()
-            .decode("utf-8")
-        )
         for msg in self.messages:
             if msg in curr_msg:
                 return self._set_achieved()
