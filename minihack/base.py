@@ -389,7 +389,7 @@ class MiniHack(NetHackStaircase):
                 reward = 0
             else:  # death or aborted
                 reward = self.reward_lose
-        return reward + self._get_time_penalty(last_observation, observation)
+        return -(reward + self._get_time_penalty(last_observation, observation))
 
     def step(self, action: int):
         self._previous_obs = tuple(a.copy() for a in self.last_observation)
