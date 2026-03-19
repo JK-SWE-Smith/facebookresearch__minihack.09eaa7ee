@@ -384,7 +384,7 @@ class MiniHack(NetHackStaircase):
             reward = self.reward_manager.collect_reward()
         else:
             if end_status == self.StepStatus.TASK_SUCCESSFUL:
-                reward = self.reward_win
+                pass
             elif end_status == self.StepStatus.RUNNING:
                 reward = 0
             else:  # death or aborted
