@@ -399,17 +399,32 @@ class MiniHack(NetHackStaircase):
         return super().step(action)
 
     def _is_episode_end(self, observation):
+        """Determine if the episode has ended.
+    
+        Returns:
+            StepStatus: The status of the episode (TASK_SUCCESSFUL, RUNNING,
+                        or DEAD/ABORTED)
+        """
+        # Check if reward_manager determines the end of the episode
         if self.reward_manager is not None:
-            # This also calculates reward, to be collected in _reward_fn by
-            # collect_reward
-            result = self.reward_manager.check_episode_end_call(
-                self, self._previous_obs, self._previous_action, observation
-            )
-            if result:
+            # Let the reward manager check for episode end conditions
+            if self.reward_manager.is_episode_end():
                 return self.StepStatus.TASK_SUCCESSFUL
-
-        # Revert to staircase check (so we always end if we reach it)
-        return super()._is_episode_end(observation)
+    
+        # Check for stairs down (goal) in the glyphs
+        # GLYPH_STAIRS_DOWN indicates the agent has reached the stairs
+        glyphs = observation[self._glyphs_index]
+        if np.any(glyphs == nethack.GLYPH_STAIRS_DOWN):
+            return self.StepStatus.TASK_SUCCESSFUL
+    
+        # Check if the agent is dead (blstats contains health info)
+        # blstats[4] typically contains HP - if negative or zero, agent is dead
+        blstats = observation[self._blstats_index]
+        if blstats[4] <= 0:
+            return self.StepStatus.DEAD
+    
+        # Episode is still running
+        return self.StepStatus.RUNNING
 
     def update(self, des_file):
         """Update the current environment by replacing its description file."""
