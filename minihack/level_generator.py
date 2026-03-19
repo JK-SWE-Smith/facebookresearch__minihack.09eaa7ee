@@ -602,10 +602,6 @@ GEOMETRY:center,center
                 The direction of the start of the maze. Possible values are
                 "north", "east", "south", and "east". Defaults to "east".
         """
-        if coord is not None:
-            x, y = self._validate_coord(coord)
-        else:
-            x, y = self.x // 2, self.y // 2
 
         self.footer += f"MAZEWALK:({x},{y}),{dir}\n"
 
