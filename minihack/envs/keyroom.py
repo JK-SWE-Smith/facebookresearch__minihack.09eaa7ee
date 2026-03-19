@@ -24,7 +24,7 @@ class KeyRoomGenerator:
         self.des_file = df
 
     def get_des(self):
-        return self.des_file
+        return self.des
 
 
 class MiniHackKeyDoor(MiniHackNavigation):
@@ -72,7 +72,7 @@ class MiniHackKeyDoor(MiniHackNavigation):
 
 class MiniHackKeyRoom(MiniHackKeyDoor):
     def __init__(self, *args, room_size, subroom_size, lit, **kwargs):
-        lev_gen = KeyRoomGenerator(room_size, subroom_size, lit)
+        lev_gen = KeyRoomGenerator(subroom_size, room_size, lit)
         des_file = lev_gen.get_des()
         super().__init__(*args, des_file=des_file, **kwargs)
 
