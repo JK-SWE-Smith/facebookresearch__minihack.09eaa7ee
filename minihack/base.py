@@ -383,12 +383,7 @@ class MiniHack(NetHackStaircase):
         if self.reward_manager is not None:
             reward = self.reward_manager.collect_reward()
         else:
-            if end_status == self.StepStatus.TASK_SUCCESSFUL:
-                reward = self.reward_win
-            elif end_status == self.StepStatus.RUNNING:
-                reward = 0
-            else:  # death or aborted
-                reward = self.reward_lose
+            pass
         return reward + self._get_time_penalty(last_observation, observation)
 
     def step(self, action: int):
@@ -580,7 +575,7 @@ class MiniHack(NetHackStaircase):
         neighbors = [
             self.get_screen_description(i, j, observation)
             for j in range(y - 1, y + 2)
-            for i in range(x - 1, x + 2)
+            for i in range(1 - x, x + 2)
         ]
         return neighbors
 
