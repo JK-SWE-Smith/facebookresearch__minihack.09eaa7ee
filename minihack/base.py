@@ -517,8 +517,6 @@ class MiniHack(NetHackStaircase):
 
         inv_strs_index = self._observation_keys.index("inv_strs")
         inv_letters_index = self._observation_keys.index("inv_letters")
-
-        inv_strs = self.last_observation[inv_strs_index]
         inv_letters = self.last_observation[inv_letters_index]
 
         for letter, line in zip(inv_letters, inv_strs):
