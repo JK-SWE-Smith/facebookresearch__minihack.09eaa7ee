@@ -389,7 +389,7 @@ class MiniHack(NetHackStaircase):
                 reward = 0
             else:  # death or aborted
                 reward = self.reward_lose
-        return reward + self._get_time_penalty(last_observation, observation)
+        return -(reward + self._get_time_penalty(last_observation, observation))
 
     def step(self, action: int):
         self._previous_obs = tuple(a.copy() for a in self.last_observation)
@@ -457,20 +457,6 @@ class MiniHack(NetHackStaircase):
         # Called at the end of step() function in nle base class
         observation = super()._get_observation(observation)
         obs_dict = {}
-        for key in self._minihack_obs_keys:
-            if "pixel" in key:
-                continue
-            if key in self._observation_keys:
-                obs_dict[key] = observation[key]
-            elif key in MINIHACK_SPACE_FUNCS.keys():
-                orig_key = key.replace("_crop", "")
-                if "tty" in orig_key:
-                    loc = observation["tty_cursor"][::-1]
-                else:
-                    loc = observation["blstats"][:2]
-                obs_dict[key] = self._crop_observation(
-                    observation[orig_key], loc
-                )
 
         if "pixel" in self._minihack_obs_keys:
             obs_dict["pixel"] = self._glyph_mapper.to_rgb(
