@@ -512,21 +512,23 @@ class MiniHack(NetHackStaircase):
             str: the key of the first item in the inventory that includes the
             argument name as a substring. Returns None if not found.
         """
-        assert "inv_strs" in self._observation_keys
-        assert "inv_letters" in self._observation_keys
-
-        inv_strs_index = self._observation_keys.index("inv_strs")
-        inv_letters_index = self._observation_keys.index("inv_letters")
-
-        inv_strs = self.last_observation[inv_strs_index]
-        inv_letters = self.last_observation[inv_letters_index]
-
-        for letter, line in zip(inv_letters, inv_strs):
-            if np.all(line == 0):
-                break
-            if name in line.tobytes().decode("utf-8"):
-                return letter.tobytes().decode("utf-8")
-
+        observation = self.last_observation
+    
+        # Get inventory strings and letters from observation
+        inv_str = observation.get("inv_str")
+        inv_letters = observation.get("inv_letters")
+    
+        if inv_str is None or inv_letters is None:
+            return None
+    
+        # Iterate through inventory items
+        for i in range(len(inv_str)):
+            # Decode the inventory string (remove null bytes and convert to string)
+            item_name = inv_str[i].tobytes().decode('utf-8').strip('\x00')
+            if name in item_name:
+                # Return the inventory letter (key) for this item
+                return chr(inv_letters[i])
+    
         return None
 
     def _index_to_dir_action(self, index):
