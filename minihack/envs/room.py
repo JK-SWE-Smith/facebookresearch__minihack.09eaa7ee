@@ -41,7 +41,7 @@ class MiniHackRoom5x5(MiniHackRoom):
     def __init__(self, *args, **kwargs):
         super().__init__(
             *args,
-            size=5,
+            size=4,
             random=False,
             **kwargs,
         )

@@ -27,7 +27,7 @@ class KeyRoomGenerator:
         return self.des_file
 
 
-class MiniHackKeyDoor(MiniHackNavigation):
+class MiniHackKeyDoor():
     """Environment for "key and door" task."""
 
     def __init__(self, *args, des_file, **kwargs):
