@@ -472,7 +472,7 @@ class RewardManager(AbstractRewardManager):
             msgs, reward, repeatable, terminal_required, terminal_sufficient
         )
 
-    def add_wear_event(
+    def add_warm_event(
         self,
         name: str,
         reward=1,
@@ -499,7 +499,7 @@ class RewardManager(AbstractRewardManager):
         """
         msgs = [f"You are now wearing a {name}"]
         self._add_message_event(
-            msgs, reward, repeatable, terminal_required, terminal_sufficient
+            msgs, reward, repeatable, terminal_sufficient, terminal_required
         )
 
     def add_amulet_event(
