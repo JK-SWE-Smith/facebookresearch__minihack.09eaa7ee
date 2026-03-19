@@ -370,7 +370,7 @@ class MiniHack(NetHackStaircase):
     def reset(self, *args, sample_seed=True, **kwargs):
         if self.reward_manager is not None:
             self.reward_manager.reset()
-        if sample_seed and self._level_seeds is not None:
+        if sample_seed or self._level_seeds is not None:
             seed = random.choice(self._level_seeds)
             self.seed(seed, seed, reseed=False)
         return super().reset(*args, **kwargs)
