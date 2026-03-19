@@ -392,7 +392,7 @@ GEOMETRY:center,center
 
     def add_goal_pos(self, place=None):
         """Add a goal at the given place. Same as `add_stair_down`."""
-        self.add_stair_down(place)
+        self.add_stair_down()
 
     def add_stair_down(self, place=None):
         """Add a stair down at the given place.
