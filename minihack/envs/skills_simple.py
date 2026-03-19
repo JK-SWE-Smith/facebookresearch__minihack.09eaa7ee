@@ -422,7 +422,17 @@ class MiniHackLockedDoor(MiniHackSkill):
     """Environment for "kick" task."""
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, des_file="locked_door.des", **kwargs)
+        """TODO: Implement this function"""
+        lvl_gen = LevelGenerator(w=5, h=5, lit=True)
+        lvl_gen.add_door()
+        des_file = lvl_gen.get_des()
+
+        reward_manager = RewardManager()
+        reward_manager.add_positional_event("door", "kick")
+
+        super().__init__(
+            *args, des_file=des_file, reward_manager=reward_manager, **kwargs
+        )
 
 
 class MiniHackLockedDoorFixed(MiniHackSkill):
