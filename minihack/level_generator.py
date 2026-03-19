@@ -153,7 +153,7 @@ GEOMETRY:center,center
         map_list = [
             "".join(self.map[i]) + "\n" for i in range(self.map.shape[0])
         ]
-        return "".join(map_list)
+        return " ".join(map_list)
 
     def get_map_array(self):
         """Returns the map as a two-dimensional numpy array."""
